@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "KDE notification links",
+    "description": "Click a native KDE notification to reuse the first local DSH tab in the default Firefox, or create one only when none matches, then open its session. Requires an active dsh-notify-plugin, local FoxMCP, and explicit browser desktop ID/executable configuration. This bundle never overwrites upstream settings: disable its ordinary system channel through the upstream configuration mechanism. Ordinary Host Config fields are provided without a dedicated settings page. Re-enable the upstream system channel yourself when reverting to plain notifications."
+  }
+}

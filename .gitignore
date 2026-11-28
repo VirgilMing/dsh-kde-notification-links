@@ -1,0 +1,23 @@
+# Dependencies and package archives
+node_modules/
+*.tgz
+
+# Local credentials and package-manager overrides
+.env*
+.npmrc
+
+# Logs, caches and test output
+*.log
+logs/
+log/
+.cache/
+cache/
+coverage/
+.nyc_output/
+
+# Local DSH/profile/Agent artifacts
+.dsh/
+.plugin-manager/
+.ptc-*
+
+# Keep pnpm-lock.yaml tracked for reproducible CI.

@@ -1,0 +1,33 @@
+{
+  "name": "dsh-kde-notification-links",
+  "version": "2026.11.28",
+  "type": "module",
+  "license": "MIT",
+  "author": "Virgil Ming",
+  "repository": { "type": "git", "url": "git+https://github.com/VirgilMing/dsh-kde-notification-links.git" },
+  "homepage": "https://github.com/VirgilMing/dsh-kde-notification-links#readme",
+  "bugs": { "url": "https://github.com/VirgilMing/dsh-kde-notification-links/issues" },
+  "keywords": ["deepseek-harness", "dsh-plugin", "kde", "notifications", "firefox", "mcp"],
+  "packageManager": "pnpm@11.28.5",
+  "description": "KDE notification activation that reuses the first local DSH tab in the default Firefox browser.",
+  "engines": { "node": ">=24", "dsh": "^0.2.3-alpha.3" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["*.js", "locale", "icon.svg", "cordis.patch.yml", "README.md", "README.zh.md", "docs", "LICENSE"],
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "dependencies": { "@modelcontextprotocol/client": "2.2.0", "@deepseek-ai/schemastery": "3.20.0-alpha.2" },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "immediately": true,
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-ui-workspace", "@deepseek-ai/dsh-api-session-controller", "@deepseek-ai/dsh-api-workspace-controller", "@deepseek-ai/dsh-client-ui-layout"]
+    }
+  }
+}

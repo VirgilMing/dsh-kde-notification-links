@@ -1,0 +1,15 @@
+# Do not overwrite any upstream plugin configuration.
+# Configure the required browser identity and disable the upstream ordinary
+# system channel through its supported configuration mechanism before use.
+- insert:
+    - id: kde-notification-links
+      name: dsh-kde-notification-links
+      config:
+        mcpUrl: http://127.0.0.1:3000/mcp
+        baseUrl: http://127.0.0.1:3080/
+        profileName: ''
+        defaultBrowserDesktop: ''
+        browserExecutable: ''
+        maxPending: 24
+        timeoutMs: 12000
+        sound: true
