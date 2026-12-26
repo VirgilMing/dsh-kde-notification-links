@@ -86,3 +86,11 @@ pnpm test
 - 对照 `v0.2.3-alpha.4` 至 `v0.3.0-rc.3` 的升级指南，无涉及本插件所用接口的条目。核对 0.3.0-rc.4 源码：`webServer.register`、`notify/send`、`ctx.notify.getConfig()`、`uiWorkspace.openSession`、`sessions.list`、`workspaces.list`、`layout.panelInfo` 与 `dsh.manifestVersion: 1` 的 `bundle`/`client` 字段仍存在且语义一致。
 - 验证：`pnpm test` 148/148 通过；插件管理器对 bundle 重新应用返回 `application: applied`，`list_plugins` 显示 `include:kde-notification-links` 为 `active`；`GET /dsh-kde-notification-links/ack` 返回 401（认证路由已注册），说明此前被跳过的 bundle 已恢复加载。
 - 本次未做真实 KDE 通知点击验收，正文/按钮点击与窗口置前的端到端结论仍以上文 0.1.1 记录为准。
+
+### 0.4.0-alpha.1 适配（2026-12-26）
+
+- 旧声明 `engines.dsh: ^0.2.3-alpha.3 || ^0.3.0-rc.4` 在 DSH 0.4.0-alpha.1 下被判定为不兼容并跳过整个 bundle；现改为 `^0.2.3-alpha.3 || ^0.3.0-rc.4 || ^0.4.0-alpha.1`，版本号仍为 0.1.1。
+- 对照 `v0.3.0-rc.4` 的升级指南，无涉及本插件所用接口的条目。核对 0.4.0-alpha.1 源码：`webServer.register`、`notify/send`、`ctx.notify.getConfig()`、`uiWorkspace.openSession`、`sessions.list`、`workspaces.list`、`layout.panelInfo` 与 `dsh.manifestVersion: 1` 的 `bundle`/`client` 字段仍存在且语义一致。
+- 本目录已补上 git 关联：以 GitHub 上游 `VirgilMing/dsh-kde-notification-links` 的 `31bafab`（2026.11.28）为基线，本地 `@local` 0.1.1 变体作为其后的提交；后续可用 `git fetch origin && git rebase origin/main` 同步上游。
+- 验证：`node --test tests/*.test.js` 148/148 通过；插件管理器重新组合后该 bundle 有行且无错误，`GET /dsh-kde-notification-links/ack` 返回 401（认证路由已注册）。
+- 上游公开发布包专用的 `tests/package-contract.test.js`（断言公开包名、赛历版本、无本机默认值、不覆盖 notify 配置）不适用于本 `@local` 私有变体，已移除；保留 0.1.1 的本地默认值与 notify 去重配置。
