@@ -8,20 +8,11 @@ importers:
 
   .:
     dependencies:
-      '@deepseek-ai/schemastery':
-        specifier: 3.20.0-alpha.2
-        version: 3.20.0-alpha.2
       '@modelcontextprotocol/client':
         specifier: 2.2.0
         version: 2.2.0
 
 packages:
-
-  '@deepseek-ai/cosmokit@1.10.0-alpha.2':
-    resolution: {integrity: sha512-ijTy/TRrxTlbweBjBx/N9KkZrSOPYFdYsjvb5OkfgJtb8I8m8AZjcBiu9Mipqz392r2hhGFIjm+hgUfIbWCZCQ==}
-
-  '@deepseek-ai/schemastery@3.20.0-alpha.2':
-    resolution: {integrity: sha512-o0WnC245W+eOuAEdcdJTF0tvF7N+/lhOLJqjwDCD2+jlLBhE7+90yOKkYCiGnKUlObica0fQCaJLaFH+TLpNLw==}
 
   '@modelcontextprotocol/client@2.2.0':
     resolution: {integrity: sha512-LxCou/CSYQ6dwEnjhLZY0KnEuc8V4UJ3IEQCl/uR2yHobSQIEdJKUlKLRYRF5i5FqRGHy1eK7une3aAWDHLtig==}
@@ -30,9 +21,6 @@ packages:
   '@modelcontextprotocol/core@2.2.0':
     resolution: {integrity: sha512-iLhmprRmWI8EcosOA3wVvww22z02NkgqhV4fBH6f/odQBsi7xnJc0HGmi21yWO+/iKw2yzqVE127Zhna5/+JXw==}
     engines: {node: '>=20'}
-
-  '@standard-schema/spec@1.1.0':
-    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
@@ -78,13 +66,6 @@ packages:
 
 snapshots:
 
-  '@deepseek-ai/cosmokit@1.10.0-alpha.2': {}
-
-  '@deepseek-ai/schemastery@3.20.0-alpha.2':
-    dependencies:
-      '@deepseek-ai/cosmokit': 1.10.0-alpha.2
-      '@standard-schema/spec': 1.1.0
-
   '@modelcontextprotocol/client@2.2.0':
     dependencies:
       '@modelcontextprotocol/core': 2.2.0
@@ -98,8 +79,6 @@ snapshots:
   '@modelcontextprotocol/core@2.2.0':
     dependencies:
       zod: 4.6.7
-
-  '@standard-schema/spec@1.1.0': {}
 
   cross-spawn@7.0.6:
     dependencies:

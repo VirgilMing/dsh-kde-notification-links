@@ -4,8 +4,8 @@ import { runInNewContext } from 'node:vm';
 import { createBrowserOpener } from '../browser-opener.js';
 
 const base = 'http://127.0.0.1:3080/';
-const profileName = 'example-profile';
-const desktop = 'example-firefox.desktop';
+const profileName = 'default-release';
+const desktop = 'userapp-Firefox-3S8SY3.desktop';
 const tab = (id, url = base, index = 0, extra = {}) => ({ id, url, index, ...extra });
 const window = (id, tabs, extra = {}) => ({ id, tabs, state: 'normal', incognito: false, ...extra });
 const profile = (id = 1, windows = [window(1, [tab(10)])], name = profileName) => ({ profile_id: id, name, windows });

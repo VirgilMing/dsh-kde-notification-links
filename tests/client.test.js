@@ -83,7 +83,7 @@ function addSession(h, id) {
     byId: { ...h.sessions.value.byId, [id]: { id, retainedBy: {} } } });
 }
 test('lazy factory uses only injected public navigation services', () => {
-  const h = harness(); assert.equal(h.win.definition.id, 'dsh-kde-notification-links');
+  const h = harness(); assert.equal(h.win.definition.id, '@local/dsh-kde-notification-links');
   assert.deepEqual(Array.from(h.plugin.inject), ['uiWorkspace', 'sessions', 'workspaces', 'layout']);
   assert.equal(h.calls.length, 0); h.dispose();
 });

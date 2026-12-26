@@ -8,12 +8,12 @@ function harness({activate,neverFocused=false,delayedFocus=false,changedTarget=f
  const win={id:1,state:'normal',title:'DSH — Firefox',left:0,top:0,width:2560,height:1440,tabs:[tab]};
  const client={close:async()=>{closed++;},callTool:async({name,arguments:args})=>{
   calls.push(name);
-  if(name==='profiles_list'){if(activated){observations++;if(!neverFocused&&(!delayedFocus||observations>=2))focused=true;}const rows=changedTarget&&calls.includes('content_execute_script')?[]:[{...tab}];return response({profiles:[{profile_id:1,name:'example-profile',windows:[{...win,focused,tabs:rows}]}]});}
+  if(name==='profiles_list'){if(activated){observations++;if(!neverFocused&&(!delayedFocus||observations>=2))focused=true;}const rows=changedTarget&&calls.includes('content_execute_script')?[]:[{...tab}];return response({profiles:[{profile_id:1,name:'default-release',windows:[{...win,focused,tabs:rows}]}]});}
   if(name==='content_execute_script'){const r=JSON.parse(args.code.match(/const request = (.*);/)[1]);return response({result:JSON.stringify({type:'dsh-kde-open-session-result',requestId:r.requestId,sessionId:r.sessionId,ok:true})});}
   return response({result:'ok'});
  }};
  const activateWindow=async request=>{nativeCalls.push(request);calls.push('native-activate');activated=true;if(activate)return activate(request);return{method:'kwin-runner',activationRequested:true,windowUuid:'window-uuid',pid:123};};
- const opener=createBrowserOpener({profileName:'example-profile',timeoutMs,connect:async()=>client,activateWindow});
+ const opener=createBrowserOpener({profileName:'default-release',timeoutMs,connect:async()=>client,activateWindow});
  return{opener,calls,nativeCalls,get closed(){return closed;},get observations(){return observations;}};
 }
 test('native compositor activation runs after session ACK and focus is independently observed',async()=>{

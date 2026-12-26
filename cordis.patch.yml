@@ -1,15 +1,21 @@
-# Do not overwrite any upstream plugin configuration.
-# Configure the required browser identity and disable the upstream ordinary
-# system channel through its supported configuration mechanism before use.
+# Upstream remains the owner of events, summaries, filters and other channels.
+# Replace only its raw default configuration with an equivalent default merge
+# whose plain system adapter is disabled. Deselecting this bundle restores it.
+- id: notify
+  name: dsh-notify-plugin
+  config:
+    channels:
+      system:
+        enabled: false
 - insert:
     - id: kde-notification-links
-      name: dsh-kde-notification-links
+      name: '@local/dsh-kde-notification-links'
       config:
         mcpUrl: http://127.0.0.1:3000/mcp
         baseUrl: http://127.0.0.1:3080/
-        profileName: ''
-        defaultBrowserDesktop: ''
-        browserExecutable: ''
+        profileName: default-release
+        defaultBrowserDesktop: userapp-Firefox-3S8SY3.desktop
+        browserExecutable: /home/vgm/.local/opt/firefox-dev-ed/firefox-bin
         maxPending: 24
         timeoutMs: 12000
         sound: true

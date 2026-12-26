@@ -7,7 +7,7 @@ test('cold startup receipt may arrive before profiles discovery without invalida
   const result = value => ({structuredContent:value,content:[]});
   const client = { close:async()=>{closed=true;}, callTool:async({name,arguments:args})=>{
     tools.push(name);
-    if(name==='profiles_list') return result({profiles:connected?[{profile_id:7,name:'example-profile',windows:[{id:2,state:'normal',tabs:[{id:30,index:0,url:'http://127.0.0.1:3080/',incognito:false}]}]}]:[]});
+    if(name==='profiles_list') return result({profiles:connected?[{profile_id:7,name:'default-release',windows:[{id:2,state:'normal',tabs:[{id:30,index:0,url:'http://127.0.0.1:3080/',incognito:false}]}]}]:[]});
     if(name==='content_execute_script'){
       const request=JSON.parse(args.code.match(/const request = (.*);/)[1]);
       const probe=store.receive(new Request('http://127.0.0.1:3080/dsh-kde-notification-links/ack?token='+request.navigationToken));
@@ -17,7 +17,7 @@ test('cold startup receipt may arrive before profiles discovery without invalida
     if(name==='tabs_switch'||name==='focus_window') return result({result:'ok'});
     throw new Error('Unexpected browser mutation: '+name);
   }};
-  const opener=createBrowserOpener({timeoutMs:2000,profileName:'example-profile',defaultBrowserDesktop:'Firefox.desktop',connect:async()=>client,
+  const opener=createBrowserOpener({timeoutMs:2000,profileName:'default-release',defaultBrowserDesktop:'Firefox.desktop',connect:async()=>client,
     createAcknowledgement:(sessionId,options)=>(handle=store.create(sessionId,options)),
     runCommand:async(command,args)=>{
       if(command==='xdg-settings')return{exitCode:0,stdout:'Firefox.desktop\n',stderr:''};

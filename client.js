@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-kde-notification-links',
+  id: '@local/dsh-kde-notification-links',
   factory() {
     const OPEN = 'dsh-kde-open-session';
     const STATUS = 'dsh-kde-navigation-status';

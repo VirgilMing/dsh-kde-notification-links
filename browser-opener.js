@@ -85,7 +85,7 @@ function localTabs(profile, base) {
 
 async function defaultConnect({ mcpUrl, signal, timeoutMs }) {
   const { Client, StreamableHTTPClientTransport } = await import('@modelcontextprotocol/client');
-  const client = new Client({ name: 'dsh-kde-notification-links', version: '2026.11.28' }, { capabilities: {}, versionNegotiation: { mode: 'auto' } });
+  const client = new Client({ name: 'dsh-kde-notification-links', version: '0.1.0' }, { capabilities: {}, versionNegotiation: { mode: 'auto' } });
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(mcpUrl)), { signal, timeout: timeoutMs });
     return client;
